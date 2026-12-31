@@ -183,7 +183,7 @@ main{container:main/inline-size}
 <div><dt>Story checks</dt><dd>The book names a hero and a stat. Roll a D20 and add that stat. The book says what you needed and what happens.</dd></div>
 <div><dt>Rests</dt><dd>Each scenario gives you two short rests and one long rest, to use between fights. A short rest heals half your HP. A long rest heals all of it. You start each scenario fully rested.</dd></div>
 <div><dt>Falling and losing</dt><dd>A fallen hero stands up with 1 HP if the crew wins. If all four fall, you wake up with half your HP and each hero loses one piece of gear. A hero with no gear costs the crew 10 XP. Then the story carries on. If a boss beat you, rest fully and try again. It keeps its wounds.</dd></div>
-<div><dt>Loot</dt><dd>Aces drop suit gear and bosses drop card-game weapons. 2s and 3s drop a supply: rum that heals 2D10, or a powder keg that deals 3D6 to every enemy. Everything else drops coins equal to its XP, and 15 coins buys a supply between scenarios.</dd></div>
+<div><dt>Loot</dt><dd>Aces drop suit gear and bosses drop card-game weapons. 3s drop a Potion of Diamonds, and 2s drop your choice of rum or a powder keg. Everything else drops coins equal to its XP, which buy more supplies between scenarios.</dd></div>
 <div><dt>One, two or four players</dt><dd>All four heroes always fight, so the number of cards never changes with the number of people.</dd></div>
 </dl>
 <h3>Event cards</h3><p>Sometimes the book says to draw a card for what happens next. The suit says what kind of thing it is and the number says how big.</p><div class="four" id="ev"></div>
@@ -198,7 +198,8 @@ main{container:main/inline-size}
 <section class="band" id="gear"><div class="in"><h2>Gear worth fighting for</h2>
 <p class="lead">The first Ace you beat in a suit drops that suit’s signature piece. Later Aces of the same suit let you pick one of its other two. Each hero can wear one weapon, one armor and one charm. </p>
 <div class="four" id="gr"></div>
-<h3>Card-game weapons</h3><p>Bosses 1 to 4 each drop one. The percentage is how often it adds damage when you hit. Face cards count as 10.</p><div class="four" id="gx"></div></div></section>
+<h3>Card-game weapons</h3><p>Bosses 1 to 4 each drop one. The percentage is how often it adds damage when you hit. Face cards count as 10.</p><div class="four" id="gx"></div>
+<h3>Supplies</h3><p>One use each. Using one takes your turn, and any hero can carry them.</p><div class="four" id="su"></div></div></section>
 
 <section class="band deep" id="open"><div class="in"><h2>Still open</h2>
 <p class="lead">Each of these has a working answer so the rest could be designed around it. All of them can change.</p>
@@ -251,6 +252,7 @@ $('lv').innerHTML=G.levels.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>
 $('xpl').textContent=G.xpPerLevel;$('xp').innerHTML=G.ranks.map((r,i)=>`<tr><td>${i?r.v=='A'?'Ace':r.v:'10, J, Q, K'}</td><td>${r.xp}</td></tr>`).join('');
 $('gr').innerHTML=A.map(s=>`<div><h3>${G.suits[s].sym} ${G.suits[s].name}</h3>${G.gear.filter(g=>g[0]==s).map(g=>`<p style="margin-top:10px"><b>${g[2]}</b> (${g[3].toLowerCase()}${g[1]?', first Ace':''})<br>${g[4]}</p>`).join('')}</div>`).join('');
 $('gx').innerHTML=G.gear.filter(g=>g[0]=='X').map(g=>`<div><h3>${g[2]}</h3><p class="role">${g[1]}. Goes off ${g[5]} of the time</p><p>${g[4]}</p></div>`).join('');
+$('su').innerHTML=G.supplies.map(([n,c,w,t])=>`<div><h3>${n}</h3><p class="role">${w}, or ${c} coins</p><p>${t}</p></div>`).join('');
 $('ev').innerHTML=G.events.map(e=>`<div><h3>${G.suits[e[0]].sym} ${e[1]}</h3><p>${e[2]}</p></div>`).join('');
 $('odds').innerHTML=WON.map(([n,w])=>`<tr><td>${n}</td><td>${w}</td></tr>`).join('');
 $('q').innerHTML=G.questions.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join('');

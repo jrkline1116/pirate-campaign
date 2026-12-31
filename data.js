@@ -76,6 +76,12 @@ GAME.gear = [
   ['X', 'Boss 3', 'Wand of Flushes', 'Weapon', 'Draw 5 cards. If any 3 of them share a suit, deal double damage.', '37%'],
   ['X', 'Boss 4', 'Sword of Cribbage', 'Weapon', 'Draw 5 cards and count every combination that adds up to 15. Multiply your damage by that number. None or one means normal damage.', '45%'],
 ];
+// One-use items. name, price in coins, who drops it, effect.
+GAME.supplies = [
+  ['Potion of Diamonds', 10, 'Dropped by 3s', 'Heal 6, then flip a card. If it is a Diamond, heal 3 more.'],
+  ['Bottle of rum', 15, 'Dropped by 2s', 'Heal 2D10.'],
+  ['Powder keg', 15, 'Dropped by 2s', 'Deal 3D6 to every enemy.'],
+];
 GAME.heroes = [
   { name: 'Bob', cls: 'Tank', role: 'Opens the door', bio: 'A dockhand who has never walked past a closed door or a person in trouble. Carries the chest.' },
   { name: 'John', cls: 'Fighter', role: 'Goes in first', bio: 'Left the Crown Company after one bad order. Still wakes at dawn, still stands closest to the danger.' },
