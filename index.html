@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ember Tide</title>
+<meta name="claude:search" content="Design page for a pirate-themed, D&D-style card and dice campaign. Read the story outline and six scenarios, browse a playing-card bestiary, deal a sample fight, and fill in a character selection sheet for four heroes. A large feedback box sits beside the page. Dark volcanic dusk look with white playing cards. Also: tabletop RPG design doc, monster list, character sheet.">
+<meta name="description" content="A pirate card-and-dice campaign for four heroes: story, scenarios, bestiary and character sheets.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;0,800;1,400&family=Grenze+Gotisch:wght@600;700&display=swap">
+<style>
+:root{--night:#2a1531;--deep:#1d0d23;--plum:#43234c;--line:#6b4474;--fog:#e3d3e6;--card:#fff;--ink:#22122a;--mute:#6a5670;--red:#e2331f;--hot:#ff6a45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.5 "Alegreya Sans",Candara,sans-serif;color-scheme:dark;overflow-x:clip}
+h1,h2,h3,.pip{font-family:"Grenze Gotisch","Old English Text MT",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,84px)}h2{font-size:clamp(36px,5vw,52px)}h3{font-size:27px}
+p{margin:0;max-width:66ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:26px}
+.deep{background:var(--deep)}.lead{font-size:20px;color:var(--fog)}
+nav{position:sticky;top:0;z-index:5;background:var(--plum);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,12px)}
+nav a{flex:none;color:#fff;font-weight:800;text-decoration:none;padding:12px 14px}nav a:hover{background:var(--red)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true],button:hover,.btn:hover{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{position:relative;isolation:isolate;padding:clamp(28px,5vw,60px) max(5vw,16px) 40px;background:#e8563a}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .in{gap:20px}.hero .lead{color:#fff;font-weight:700;max-width:44ch}
+.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:250px;align-content:start}
+.pc{background:var(--card);color:var(--ink);border-radius:10px;padding:12px;display:grid;gap:7px;align-content:start;box-shadow:0 6px 0 #0004;font-size:16px;line-height:1.35}
+.pc .pip{font-family:inherit;font-weight:800;font-size:29px;display:flex;justify-content:space-between}.red .pip,.red h4 span{color:var(--red)}
+.pc h4{margin:0;font-size:18px;line-height:1.15;font-weight:800}
+.st{display:flex;flex-wrap:wrap;gap:2px 12px;font-weight:700}.st b{font-weight:800;font-size:19px}.st span{white-space:nowrap;color:var(--mute)}.st b{color:var(--ink)}
+.tot{font-weight:800;font-size:19px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+.four p,.two p{color:var(--fog)}.role{color:var(--hot)!important;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+summary::-webkit-details-marker{display:none}summary .n{font:700 46px/1 "Grenze Gotisch",serif;color:var(--hot);grid-row:span 2}
+summary p{grid-column:2;color:var(--fog)}summary small{font-size:16px;font-weight:700;white-space:nowrap}summary:hover h3{text-decoration:underline}
+ol{list-style:none;margin:0;padding:4px 0 22px 70px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+ol li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}ol li>span{font-weight:800;font-size:15px;border-radius:5px;padding:3px 0;text-align:center;align-self:start;background:var(--plum)}
+li.fight>span{background:var(--red)}li.boss>span{background:#fff;color:var(--ink)}li p{color:var(--fog)}
+.end{padding:0 0 24px 70px;max-width:none;font-weight:700;font-size:19px}
+.page{background:#fff;color:var(--ink);padding:clamp(20px,4vw,48px);border-radius:4px;display:grid;gap:16px;font-size:18px}
+.page p{max-width:68ch}.page .say{font-style:italic;font-size:20px}.page hr{width:100%;border:0;border-top:1px solid #d8cadb}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--fog)}
+.scroll{overflow-x:auto}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sheet{background:#fff;color:var(--ink);border-radius:8px;padding:20px;display:grid;gap:14px;align-content:start;color-scheme:light}
+.sheet label{display:grid;gap:3px;font-weight:700;font-size:15px;color:var(--mute)}
+.sheet select,.sheet input,.sheet textarea{width:100%;min-height:44px;border:1px solid #b9a5be;border-radius:5px;padding:7px 9px;background:#fff;color:var(--ink);font-size:17px}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.f6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.f6 select{padding:4px;text-align:center}.f6 i{font-style:normal;font-weight:800;color:var(--ink);text-align:center;font-size:17px}.f6 label{text-align:center}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:#fff;border-radius:6px;text-align:center;padding:10px 4px}.big b{display:block;font-size:26px;line-height:1.1}.big span{font-size:15px}
+.ab{border-top:1px solid #d8cadb;padding-top:9px}.ab small{font-size:15px;color:var(--mute);font-weight:700;display:block}.sheet h3{font-size:32px}
+.warn{color:#b3210f;font-weight:700}.warn:empty{display:none}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}dt{font-weight:800;font-size:20px}dd{margin:4px 0 0;color:var(--fog);max-width:60ch}
+.lv{display:grid;gap:0}.lv div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.lv b{font-size:22px;color:var(--hot)}
+footer{font-size:16px;color:var(--fog)}footer p{max-width:90ch}
+@container main (max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hand{grid-template-columns:repeat(4,minmax(0,1fr))}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container main (max-width:700px){.hand{grid-template-columns:repeat(3,minmax(0,1fr))}.sheets,.two,dl,ol{grid-template-columns:minmax(0,1fr)}ol,.end{padding-left:0}summary{grid-template-columns:40px minmax(0,1fr)}summary small{grid-column:2}summary .n{grid-row:span 3;align-self:start}}
+@container main (max-width:520px){.grid,.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:minmax(0,1fr)}.f6{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet{padding:16px}
+.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) " ";font-weight:800;color:var(--fog)}}
+body{display:grid;grid-template-columns:minmax(0,2fr) minmax(330px,1fr);align-items:start}
+main{container:main/inline-size}
+#feedback{position:sticky;top:0;height:100vh;height:100dvh;background:var(--red);padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;gap:14px;overflow:auto;color-scheme:light}
+#feedback h2{font-size:clamp(40px,4.4vw,64px)}#feedback form{display:flex;flex-direction:column;gap:12px;flex:1}
+#feedback label{font-weight:800;display:grid;gap:4px}#feedback label.grow{flex:1;grid-template-rows:auto 1fr}
+#feedback input,#feedback select,#feedback textarea{width:100%;min-height:48px;border:0;border-radius:6px;padding:10px 12px;background:#fff;color:var(--ink);font-size:18px}
+#feedback textarea{min-height:200px;height:100%;resize:vertical;line-height:1.45}
+#feedback button{background:var(--ink);border-color:var(--ink);font-size:20px;min-height:54px;justify-content:center}#feedback button:hover{background:#fff}#feedback button:disabled{opacity:.6}
+#fmsg{font-weight:700;min-height:26px}#jump{display:none}
+.steps{counter-reset:s;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:26px 32px}.steps li{display:block;counter-increment:s}.steps li::before{content:counter(s);font:700 44px/1 "Grenze Gotisch",serif;color:var(--hot)}
+.steps b{font-size:20px;display:block}
+.ex{grid-template-columns:minmax(0,1fr);gap:12px;padding:0}.ex li{display:grid;grid-template-columns:104px minmax(0,1fr)}.ex li p{color:var(--ink)}.ex li>b{color:var(--red)}
+.nums button{min-width:46px;padding:8px 10px;justify-content:center}
+@container main (max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){body{display:block}#feedback{position:static;height:auto}#feedback textarea{height:42vh}#jump{display:flex;position:fixed;right:14px;bottom:14px;z-index:6;background:var(--red);box-shadow:0 4px 14px #0008}main{padding-bottom:0}}
+@media(prefers-reduced-motion:no-preference){.hand .pc{animation:deal .3s backwards}@keyframes deal{from{transform:translateY(-30px) rotate(-5deg);opacity:0}}}
+@media print{body,.band{background:#fff!important;padding:0;color:#000}#feedback,#jump,main>*:not(#crew){display:none!important}body{display:block}#crew .in>*:not(.sheets){display:none}.sheets{gap:8mm}.sheet{border:1px solid #000;break-inside:avoid;padding:4mm;font-size:12px;gap:2mm}.sheet button{display:none}.big{background:#fff;color:#000;border:1px solid #000}}
+</style></head><body>
+<main>
+<header class="hero">
+<svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1a45"/><stop offset=".55" stop-color="#a5334a"/><stop offset="1" stop-color="#ff7a4a"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h1440v800H0z"/>
+<path fill="#2f1538" opacity=".75" d="M985 215c-30-60 20-95 65-90 10-60 95-80 140-40 60-45 150-20 160 30 60-15 100 20 90 60v-175H760c10 70 60 60 90 90 20 60 90 60 135 125z"/>
+<path fill="#5d2350" d="M620 650C800 600 930 380 985 215c30 18 90 18 122 0 60 170 180 370 333 435v150H620z"/>
+<path fill="#ff9a5c" d="M985 215c30 18 90 18 122 0-6 22-16 26-20 60-3 28-14 24-16 60-2 40-16 90-20 50-3-30-14-20-18-60-3-30-14-20-20-50-4-24-20-34-28-60z"/>
+<path fill="#431b46" d="M1107 215c60 170 180 370 333 435v150H1130c40-120 10-240-20-330-18-60-10-180-3-255z"/>
+<path fill="#32163b" d="M0 610h60v-50l34-34 34 34v50h40v-90h22v-34l18-20 18 20v34h22v90h50v-40l40-36 40 36v40h60v-26h90v26l120 40H0z"/>
+<g fill="#ffd27a"><path d="M84 566h14v18H84zM200 500h14v20h-14zM200 545h14v20h-14zM296 584h14v18h-14zM322 584h14v18h-14z"/></g>
+<path fill="#2a1531" d="M0 640q90-16 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0v160H0z"/>
+</svg>
+<div class="in">
+<h1>The Ember Tide</h1>
+<p class="lead">A pirate campaign for four heroes, one deck of cards and a handful of dice. Choose how many cards to draw and see who you have to fight.</p>
+<div class="row nums" id="draw"><span>Draw</span></div>
+<div class="hand" id="hand" aria-live="polite"></div><p class="tot" id="tot"></p>
+</div></header>
+<nav aria-label="Sections"><a href="#story">Story</a><a href="#scenarios">Scenarios</a><a href="#bestiary">Bestiary</a><a href="#crew">Character sheets</a><a href="#classes">Classes</a><a href="#rules">Rules</a><a href="#gear">Gear</a><a href="#open">Still open</a></nav>
+
+<section class="band" id="story"><div class="in">
+<h2>A town’s debts, dealt out as cards</h2>
+<div class="two">
+<p class="lead">Ash has fallen on Port Lantern for twenty years. Every month the town loses someone to the Grey Widow, the dragon under the volcano they call the Kettle.</p>
+<p class="lead">Bob, John, Nick and Tyler each inherit one key from Captain Isolde Marrow, whom only Nick ever met. Together the keys open a small treasure chest. Inside is a deck of cards that deals out enemies whenever its owners are in danger.</p>
+<p>The deck is the captain’s unpaid bill. She bet the whole town against the dragon and lost, and each card is somebody’s debt. Every enemy the heroes beat pays one off, which is why the Widow is weaker by the time they reach her.</p>
+<p>All groups reach the same ending in the volcano. Choices change the route, the fights, who helps and what loot you carry when you get there.</p></div>
+<div class="four" id="who"></div>
+<p>All four heroes are in every scene and every fight. Four people play one each, two people play two each, and one person plays all four. Names belong to the story and classes belong to the players, so any hero can be any class.</p>
+</div></section>
+
+<section class="band deep" id="scenarios"><div class="in">
+<h2>Six scenarios, one sitting each</h2>
+<p class="lead">Each is planned for 2 to 3 hours, or 12 to 18 for the campaign: four card fights, one boss, and story in between. The book offers a choice of draws for every fight, and the players pick.</p>
+<div id="sc"></div>
+<h3>How a page of the storybook reads</h3>
+<div class="page">
+<p class="say">The Second Anchor is the only door on the street with light under it. Inside, forty people stop talking at once.</p>
+<p><b>John goes in first.</b> Roll a D20 and add Charisma.</p>
+<p><b>13 or more:</b> The room decides you are nobody and goes back to its drinks. Tyler has advantage on the next roll.<br><b>12 or less:</b> Someone moves a chair to block the door behind you.</p>
+<hr>
+<p class="say">Tyler orders four beers, pays with a coin that may not be real, and turns around with both hands full.</p>
+<p><b>Tyler carries the beer.</b> Roll a D20 and add Dexterity.</p>
+<p><b>19 or 20:</b> Not a drop. The big sailor at the next table is so impressed that he buys the next round and tells you what is buried under the pier. Skip this fight, take its XP and dig up a chest: one supply and 15 coins.<br><b>10 to 18:</b> You reach the table, but the sailor is staring at the chest.<br><b>2 to 9:</b> Beer, all down the sailor’s back.<br><b>1:</b> Beer, sailor, and the sailor’s birthday cake. His friends stand up too. Add 2 cards to whatever you draw.</p>
+<p class="say">In Bob’s arms, the chest clicks open by itself.</p>
+<p><b>Draw 2, 3, 5 or 7 cards.</b> Lay them face up and find each one in the bestiary.</p>
+</div></div></section>
+
+<section class="band" id="bestiary"><div class="in">
+<h2>Forty monsters in four factions</h2>
+<p class="lead">10s and face cards are the weakest. After that enemies get tougher as the number drops, from 9 down to 2, and the Ace is the worst of all. The suit tells you which faction they belong to.</p>
+<div class="row" id="suits"></div>
+<p id="srule"></p>
+<div class="row" id="tides"><span>Show stats for</span></div>
+<div class="grid" id="foes"></div>
+<h3>Bosses</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Scenario</th><th>Boss</th><th>HP</th><th>Armor</th><th>Each turn</th><th>On an Ace</th><th>Minions</th></tr></thead><tbody id="boss"></tbody></table></div>
+</div></section>
+
+<section class="band deep" id="crew"><div class="in">
+<h2>Choose your crew</h2>
+<p class="lead">Pick a class and level for each hero, then hand out the six stat numbers. HP, armor and attacks fill themselves in. Your choices save in this browser only.</p>
+<div class="row"><button id="copy">Copy crew as text</button><button id="print" hidden>Print sheets</button><button id="reset">Reset sheets</button><span id="msg" role="status"></span></div>
+<div class="sheets" id="sheets"></div>
+</div></section>
+
+<section class="band" id="classes"><div class="in"><h2>Eight classes, two ways to grow</h2>
+<p class="lead">Your first ability returns after any rest and your second after a long rest. At level 5 you either master your class or take a second one.</p>
+<div class="four" id="cls"></div></div></section>
+
+<section class="band deep" id="rules"><div class="in"><h2>How a fight works</h2>
+<p class="lead">You need no D&D experience. There is no board: your four heroes are on one side of the table and the cards you draw are on the other.</p>
+<ol class="steps">
+<li><b>Draw</b><p>The book offers a few numbers, such as 2, 3, 5 or 7. Pick one. Draw that many cards, lay them face up and look each one up in the bestiary.</p></li>
+<li><b>Roll for turn order</b><p>Each hero rolls a D20. The enemies roll one D20 as a group. Highest goes first, and heroes win ties. Keep that order all fight.</p></li>
+<li><b>Hero’s turn</b><p>Do one thing: attack, use an ability or use a supply. To attack, pick an enemy, roll a D20 and add your “to hit” number. Match or beat its armor and you hit. Then roll your damage dice and take that off its HP.</p></li>
+<li><b>Enemies’ turn</b><p>Go along the line. Each enemy rolls a D4 to pick its target: 1 Bob, 2 John, 3 Nick, 4 Tyler. If that hero is down, move to the next one. Then it rolls a D20 to hit, the same way you do.</p></li>
+<li><b>Lucky and unlucky rolls</b><p>A 20 on the D20 is a critical: always a hit, with double damage dice. A 1 always misses.</p></li>
+<li><b>Finish</b><p>Repeat until one side is down. Collect XP and loot, then shuffle every card back into the deck before the next fight.</p></li>
+</ol>
+<div class="page"><h3>One round, played out</h3>
+<p>Level 1. You draw two cards: the <b>7 of Hearts</b>, a Powder Monkey with 12 HP and 12 armor, and the <b>King of Spades</b>, a Bilge Corpse with 6 HP and 11 armor.</p>
+<ol class="ex">
+<li><b>Turn order</b><p>John rolls 17, Nick 14, the enemies 11, Bob 8 and Tyler 5.</p></li>
+<li><b>John</b><p>Attacks the Powder Monkey. Rolls 9, plus 5 to hit, makes 14. That beats 12 armor. Damage is a D10 plus 3, and the die shows 6, so 9 damage. It has 3 HP left.</p></li>
+<li><b>Nick</b><p>Attacks the same one. Rolls 4, plus 5, makes 9. A miss.</p></li>
+<li><b>Enemies</b><p>The Powder Monkey rolls a 2 on the D4, so it goes for John. It rolls 13, plus 4, makes 17, which beats John’s 16 armor. A D6 plus 1 comes to 5 damage. The Bilge Corpse is slow and does nothing in round one.</p></li>
+<li><b>Bob</b><p>Rolls 15, plus 5, makes 20. A hit for 5 finishes the Powder Monkey. It explodes when it dies, and Bob takes 3.</p></li>
+<li><b>Tyler</b><p>Rolls 7, plus 5, makes 12, which beats the Corpse’s 11 armor. 8 damage puts it down. It is a Spade, so Tyler rolls a D6 to see if it gets back up. A 3, so it stays down.</p></li>
+<li><b>Reward</b><p>5 XP, 5 coins, and every card goes back in the deck.</p></li></ol></div>
+<h3>Boss fights: the book plays the boss</h3>
+<div class="two"><p>The boss takes its turn in the turn order like anyone else. Its page says how many cards it draws. For each one, <b>roll a D4 for who gets hit, and the card’s number is the damage</b>, plus the boss’s bonus. Face cards count as 10. Bosses don’t roll to hit, so the blow always lands.</p>
+<p>If the card is an Ace, the boss uses its special move instead. Bosses also bring a crowd: the book lets you choose how many extra cards to draw as minions, for more XP. The boss fight ends when the boss falls.</p></div>
+<div class="page"><p><b>The Grey Widow’s turn.</b> She draws 3 cards and adds 5 to each. The first is the 7 of Clubs, and the D4 says 3, so Nick takes 12. The second is a Queen, and the D4 says 1, so Bob takes 15. The third is an Ace: she breathes fire, and every hero takes 8.</p></div>
+<h3>Everything around the fight</h3>
+<dl>
+<div><dt>Skipping a fight</dt><dd>Before any normal fight the book has one hero roll a D20. On a 19 or 20 you talk, trick or drink your way out and still get the reward. On a 1 it goes badly: add 2 cards, or start with half the party missing for a round. Boss fights can’t be skipped.</dd></div>
+<div><dt>Which cards do I draw from?</dt><dd>Enemies stay face up on the table until the fight ends. Every other draw, for a boss, a weapon or an event, comes from the rest of the deck. Put used cards in a discard pile and shuffle it back in when the deck runs low.</dd></div>
+<div><dt>Dice you need</dt><dd>D4, D6, D10, D12 and D20. Nothing uses a D8.</dd></div>
+<div><dt>Story checks</dt><dd>The book names a hero and a stat. Roll a D20 and add that stat. The book says what you needed and what happens.</dd></div>
+<div><dt>Rests</dt><dd>Each scenario gives you two short rests and one long rest, to use between fights. A short rest heals half your HP. A long rest heals all of it. You start each scenario fully rested.</dd></div>
+<div><dt>Falling and losing</dt><dd>A fallen hero stands up with 1 HP if the crew wins. If all four fall, you wake up with half your HP and each hero loses one piece of gear. A hero with no gear costs the crew 10 XP. Then the story carries on. If a boss beat you, rest fully and try again. It keeps its wounds.</dd></div>
+<div><dt>Loot</dt><dd>Aces drop suit gear and bosses drop card-game weapons. 2s and 3s drop a supply: rum that heals 2D10, or a powder keg that deals 3D6 to every enemy. Everything else drops coins equal to its XP, and 15 coins buys a supply between scenarios.</dd></div>
+<div><dt>One, two or four players</dt><dd>All four heroes always fight, so the number of cards never changes with the number of people.</dd></div>
+</dl>
+<h3>Event cards</h3><p>Sometimes the book says to draw a card for what happens next. The suit says what kind of thing it is and the number says how big.</p><div class="four" id="ev"></div>
+<div class="two"><div><h3>Levels 1 to 10</h3><div class="lv" id="lv"></div></div>
+<div style="display:grid;gap:14px;align-content:start"><h3>Experience</h3><p>The crew shares one XP total, and every <b id="xpl"></b> XP is a level. Harder fights mean more cards, so they level you faster.</p>
+<div class="scroll"><table><thead><tr><th>Card</th><th>XP</th></tr></thead><tbody id="xp"></tbody></table></div>
+<p>Each boss before the last is worth 20 XP. Every scenario has a lowest and highest level, so nobody gets stuck and nobody runs away with it.</p>
+<h3>Is it balanced?</h3><p>As a first pass. A computer played 500 campaigns at each draw size. These are the shares of card fights the heroes won. It leaves out gear and each monster’s trick, so real playtests come next.</p>
+<div class="scroll"><table><thead><tr><th>Cards drawn</th><th>Fights won</th></tr></thead><tbody id="odds"></tbody></table></div></div></div>
+</div></section>
+
+<section class="band" id="gear"><div class="in"><h2>Gear worth fighting for</h2>
+<p class="lead">The first Ace you beat in a suit drops that suit’s signature piece. Later Aces of the same suit let you pick one of its other two. Each hero can wear one weapon, one armor and one charm. </p>
+<div class="four" id="gr"></div>
+<h3>Card-game weapons</h3><p>Bosses 1 to 4 each drop one. The percentage is how often it adds damage when you hit. Face cards count as 10.</p><div class="four" id="gx"></div></div></section>
+
+<section class="band deep" id="open"><div class="in"><h2>Still open</h2>
+<p class="lead">Each of these has a working answer so the rest could be designed around it. All of them can change.</p>
+<dl id="q"></dl>
+
+</div></section>
+<footer class="band"><div class="in"><p>Working draft. Names, numbers and story can all change.</p>
+<p>This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd">dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International License</a>. This project is not affiliated with or endorsed by Wizards of the Coast.</p></div></footer>
+</main>
+<a class="btn" id="jump" href="#feedback">Give feedback</a>
+<aside id="feedback"><h2>Feedback</h2><p>What should change? Type anything, about any part of the page.</p>
+<form id="ff"><label>Your name<input id="fname" autocomplete="given-name" maxlength="80"></label>
+<label>About<select id="fabout"><option>Anything</option><option>Story</option><option>Scenarios</option><option>Bestiary</option><option>Character sheets</option><option>Classes</option><option>Combat rules</option><option>Gear</option></select></label>
+<label class="grow">What you want changed<textarea id="ftext" required maxlength="5000"></textarea></label>
+<button id="fsend">Send feedback</button><div id="fmsg" role="status"></div></form></aside>
+<script src="data.js"></script>
+<script>
+{
+const G=GAME,$=i=>document.getElementById(i),A=[['H'],['S'],['D'],['C']].flat();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const VAL=['10–K','9','8','7','6','5','4','3','2','A'],TN=['Scenarios 1–2','Scenario 3','Scenario 4','Scenarios 5–6'],WON=[[2,'99%+'],[4,'93%'],[6,'76%'],[8,'44%'],[10,'16%']];
+const isRed=s=>s=='H'||s=='D'?'red':'';
+const up=s=>s.toUpperCase();
+const plus=(d,n)=>{const[a,b]=d.split('+');const t=+(b||0)+n;return up(a)+(t?'+'+t:'')};
+const foe=(s,r,t,face)=>{const b=G.ranks[r],T=G.tide,[n,k]=G.foes[s][r];
+ return `<article class="pc ${isRed(s)}"><div class="pip"><span>${face||VAL[r]}</span><span>${G.suits[s].sym}</span></div><h4>${n}</h4><div class="st"><span><b>${b.hp*T.hp[t]}</b> HP</span><span><b>${b.ac+T.ac[t]}</b> armor</span><span><b>+${b.hit+T.hit[t]}</b> to hit</span><span><b>${plus(b.dmg,T.dmg[t])}</b> dmg</span></div><p>${k}</p></article>`};
+// deal a fight
+const deal=n=>{const d=[];for(const s of A)for(let v=1;v<14;v++)d.push([s,v]);
+ const h=[];while(h.length<n)h.push(d.splice(Math.floor(Math.random()*d.length),1)[0]);
+ const rk=v=>v==1?9:v>9?0:10-v;
+ $('hand').innerHTML=h.map(([s,v])=>foe(s,rk(v),0,{1:'A',11:'J',12:'Q',13:'K'}[v]||v)).join('');
+ const x=h.reduce((a,[,v])=>a+G.ranks[rk(v)].xp,0),hp=h.reduce((a,[,v])=>a+G.ranks[rk(v)].hp,0),ac=h.filter(c=>c[1]==1).length;
+ $('tot').textContent=`${n} ${n>1?'enemies':'enemy'}, ${hp} HP in total, worth ${x} XP.`+(ac?` ${ac>1?ac+' Aces':'An Ace'}, so there’s gear to win.`:'');
+ for(const b of $('draw').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.n==n)};
+$('draw').insertAdjacentHTML('beforeend',[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}">${n}</button>`).join(''));
+$('draw').onclick=e=>{const b=e.target.closest('button');if(b)deal(+b.dataset.n)};deal(4);
+$('who').innerHTML=G.heroes.map(h=>`<div><h3>${h.name}</h3><p class="role">${h.role}</p><p>${h.bio}</p></div>`).join('');
+$('sc').innerHTML=G.scenarios.map((s,i)=>`<details ${i?'':'open'}><summary><span class="n">${i+1}</span><h3>${s.name}</h3><small>Levels ${G.floor[i]} to ${G.cap[i]}</small><p>${s.place}. ${s.hook}</p></summary><ol>${s.beats.map(([k,t,d,n])=>`<li class="${k}"><span>${k[0].toUpperCase()+k.slice(1)}</span><div><b>${t}</b><p>${d}${n&&n.length?` <b>Draw ${n.slice(0,-1).join(', ')} or ${n.at(-1)}.</b>`:''}${k=='boss'?` <b>Minions: draw ${G.bosses[i].minions.slice(0,-1).join(', ')} or ${G.bosses[i].minions.at(-1)}.</b>`:''}</p></div></li>`).join('')}</ol><p class="end">${s.end}</p></details>`).join('');
+// bestiary
+let suit='H',tide=0;
+$('suits').innerHTML=A.map(s=>`<button data-s="${s}">${G.suits[s].sym} ${G.suits[s].who}</button>`).join('');
+$('tides').insertAdjacentHTML('beforeend',TN.map((t,i)=>`<button data-t="${i}">${t}</button>`).join(''));
+const best=()=>{const S=G.suits[suit];$('srule').innerHTML=`${S.what} <b>${S.rule}:</b> ${S.text}`;$('foes').innerHTML=G.foes[suit].map((_,r)=>foe(suit,r,tide)).join('');
+ for(const b of $('suits').children)b.setAttribute('aria-pressed',b.dataset.s==suit);for(const b of $('tides').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.t==tide)};
+$('suits').onclick=e=>{const b=e.target.closest('button');if(b){suit=b.dataset.s;best()}};
+$('tides').onclick=e=>{const b=e.target.closest('button');if(b){tide=+b.dataset.t;best()}};best();
+$('boss').innerHTML=G.bosses.map(b=>`<tr><td data-l="Scenario">${b.s}</td><td data-l=""><b>${b.name}</b><br>${b.where}</td><td data-l="HP">${b.hp}</td><td data-l="Armor">${b.ac}</td><td data-l="Each turn:">Draws ${b.cards} cards${b.plus?`, +${b.plus} damage each`:''}</td><td data-l="On an Ace:">${b.ace}</td><td data-l="Minions:">${b.minions.join(', ')}</td></tr>`).join('');
+$('cls').innerHTML=Object.entries(G.classes).map(([n,c])=>`<div><h3>${n}</h3><p class="role">${c.sub}</p>${c.a.map(([t,d,u],i)=>`<p style="margin-top:8px"><b>${t}</b>${i==2?' (level 10 master)':''}. ${d}${u?` <i>Upgraded: ${u}</i>`:''}</p>`).join('')}</div>`).join('');
+$('lv').innerHTML=G.levels.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+$('xpl').textContent=G.xpPerLevel;$('xp').innerHTML=G.ranks.map((r,i)=>`<tr><td>${i?r.v=='A'?'Ace':r.v:'10, J, Q, K'}</td><td>${r.xp}</td></tr>`).join('');
+$('gr').innerHTML=A.map(s=>`<div><h3>${G.suits[s].sym} ${G.suits[s].name}</h3>${G.gear.filter(g=>g[0]==s).map(g=>`<p style="margin-top:10px"><b>${g[2]}</b> (${g[3].toLowerCase()}${g[1]?', first Ace':''})<br>${g[4]}</p>`).join('')}</div>`).join('');
+$('gx').innerHTML=G.gear.filter(g=>g[0]=='X').map(g=>`<div><h3>${g[2]}</h3><p class="role">${g[1]}. Goes off ${g[5]} of the time</p><p>${g[4]}</p></div>`).join('');
+$('ev').innerHTML=G.events.map(e=>`<div><h3>${G.suits[e[0]].sym} ${e[1]}</h3><p>${e[2]}</p></div>`).join('');
+$('odds').innerHTML=WON.map(([n,w])=>`<tr><td>${n}</td><td>${w}</td></tr>`).join('');
+$('q').innerHTML=G.questions.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join('');
+// character sheets
+const ST=['STR','DEX','CON','INT','WIS','CHA'],ARR=[17,15,13,12,10,8],KEY='ember-tide-crew-1';
+const best6=c=>{const p=G.classes[c].stat,o=[p,'CON',...ST.filter(x=>x!=p&&x!='CON')],r={};o.forEach((s,i)=>r[s]=ARR[i]);return r};
+const fresh=()=>G.heroes.map(h=>({cls:h.cls,lv:1,two:'',st:best6(h.cls),up4:G.classes[h.cls].stat,up8:G.classes[h.cls].stat,w:'',a:'',c:'',note:''}));
+let crew=fresh();try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length==4&&s.every(h=>G.classes[h.cls]&&h.st))crew=s.map((h,i)=>({...fresh()[i],...h}))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(crew))}catch{}};
+const calc=h=>{const c=G.classes[h.cls],st={...h.st};if(h.lv>=4)st[h.up4]=Math.min(20,st[h.up4]+2);if(h.lv>=8)st[h.up8]=Math.min(20,st[h.up8]+2);
+ const m=s=>Math.floor((st[s]-10)/2),p=h.lv<5?2:h.lv<9?3:4,dual=h.lv>=5&&h.two&&h.two!=h.cls,L=h.lv,k=c.a,k2=dual&&G.classes[h.two].a,ab=[];
+ const add=(a,when,u)=>ab.push({t:a[0]+(u?' (upgraded)':''),d:a[1]+(u?' Upgraded: '+a[2]:''),when});
+ add(k[0],'Any rest',dual?L>=10:L>=5);if(L>=3)add(k[1],'Long rest',!dual&&L>=7);
+ if(dual){add(k2[0],'Any rest',L>=10);if(L>=7)add(k2[1],'Long rest')}else if(L>=10)add(k[2],'Once per scenario');
+ return{st,m,ab,hp:Math.max(L,c.hd+6+m('CON')+(L-1)*(c.hd/2+1+m('CON'))+(h.a=='Crocodile Hide'?10:0)),ac:c.ac+(L>=5)+(L>=9)+(h.a=='Company Breastplate'),hit:p+m(c.stat),dm:(L>=5?2:1)+c.w,mod:m(c.stat),stat:c.stat}};
+const sg=n=>(n<0?'−':'+')+Math.abs(n),opt=(l,v)=>l.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+const sheet=(h,i)=>{const x=calc(h),H=G.heroes[i],id=k=>`h${i}-${k}`,dup=new Set(Object.values(h.st)).size<6;
+ const gs=(k,n,t)=>`<label>${n}<select id="${id(k)}" data-k="${k}"><option value="">None</option>${opt(G.gear.filter(g=>g[3]==t).map(g=>g[2]),h[k])}</select></label>`;
+ return `<article class="sheet" data-i="${i}"><div><h3>${H.name}</h3>${H.role}</div>
+ <div class="f3"><label>Class<select id="${id('cls')}" data-k="cls">${opt(Object.keys(G.classes),h.cls)}</select></label><label>Level<select id="${id('lv')}" data-k="lv">${opt([1,2,3,4,5,6,7,8,9,10],h.lv)}</select></label>
+ <label>Level 5 path<select id="${id('two')}" data-k="two" ${h.lv<5?'disabled':''}><option value="">Master</option>${Object.keys(G.classes).filter(c=>c!=h.cls).map(c=>`<option value="${c}" ${c==h.two?'selected':''}>+ ${c}</option>`).join('')}</select></label></div>
+ <div class="big"><div><b>${x.hp}</b><span>HP</span></div><div><b>${x.ac}</b><span>Armor</span></div><div><b>${sg(x.hit)}</b><span>To hit</span></div><div><b>${x.dm}${x.mod?sg(x.mod):''}</b><span>Damage</span></div></div>
+ <div class="f6">${ST.map(s=>`<label>${s}${s==x.stat?' ★':''}<select id="${id(s)}" data-s="${s}">${opt(ARR,h.st[s])}</select><i>${sg(x.m(s))}</i></label>`).join('')}</div>
+ <div class="warn">${dup?'Use each number once: 17, 15, 13, 12, 10 and 8.':''}</div>
+ ${h.lv>=4?`<div class="f3"><label>Level 4 +2<select id="${id('up4')}" data-k="up4">${opt(ST,h.up4)}</select></label>${h.lv>=8?`<label>Level 8 +2<select id="${id('up8')}" data-k="up8">${opt(ST,h.up8)}</select></label>`:''}</div>`:''}
+ ${x.ab.map(a=>`<div class="ab"><b>${a.t}</b><small>Recharges: ${a.when.toLowerCase()}</small>${a.d}</div>`).join('')}
+ <div class="f3">${gs('w','Weapon','Weapon')}${gs('a','Armor','Armor')}${gs('c','Charm','Charm')}</div>
+ <label>Notes<textarea id="${id('note')}" data-k="note" rows="2">${esc(h.note)}</textarea></label></article>`};
+const draw=()=>{const f=document.activeElement?.id;$('sheets').innerHTML=crew.map(sheet).join('');if(f)$(f)?.focus()};draw();
+$('sheets').addEventListener('change',e=>{const t=e.target,h=crew[t.closest('.sheet').dataset.i];
+ if(t.dataset.s){const s=t.dataset.s,v=+t.value,o=ST.find(x=>x!=s&&h.st[x]==v);if(o)h.st[o]=h.st[s];h.st[s]=v}
+ else if(t.dataset.k=='note')return;
+ else if(t.dataset.k=='cls'){h.cls=t.value;h.st=best6(t.value);h.up4=h.up8=G.classes[t.value].stat;if(h.two==h.cls)h.two=''}
+ else h[t.dataset.k]=t.dataset.k=='lv'?+t.value:t.value;
+ save();draw()});
+$('sheets').addEventListener('input',e=>{if(e.target.dataset.k=='note'){crew[e.target.closest('.sheet').dataset.i].note=e.target.value;save()}});
+const text=()=>crew.map((h,i)=>{const x=calc(h),d=h.lv>=5&&h.two?' / '+h.two:'';return `${G.heroes[i].name}, level ${h.lv} ${h.cls}${d}\nHP ${x.hp}, armor ${x.ac}, to hit ${sg(x.hit)}, damage ${x.dm}${x.mod?sg(x.mod):''}\n${ST.map(s=>s+' '+x.st[s]).join(', ')}\nAbilities: ${x.ab.map(a=>a.t).join(', ')}\nGear: ${[h.w,h.a,h.c].filter(Boolean).join(', ')||'none'}${h.note?'\nNotes: '+h.note:''}`}).join('\n\n');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('msg').textContent='Copied. Paste it to your friend.'}catch{$('msg').textContent='Your browser blocked copying.'}};
+let armed=0;$('reset').onclick=()=>{if(!armed){armed=1;$('reset').textContent='Tap again to clear all four';setTimeout(()=>{armed=0;$('reset').textContent='Reset sheets'},4000);return}crew=fresh();save();draw();armed=0;$('reset').textContent='Reset sheets'};
+if(window.top===window){$('print').hidden=false;$('print').onclick=()=>print()}
+// Feedback goes to a Google Form, which fills a private sheet.
+const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSd4hcJwFxdFZI08OuvnzpahDdGDrL55fUg6Lpr9YYDdzQ5XvA/formResponse',name:'entry.30503949',about:'entry.576170193',text:'entry.1956083338'},DK='ember-tide-draft';
+try{$('ftext').value=localStorage.getItem(DK)||''}catch{}
+$('ftext').oninput=()=>{try{localStorage.setItem(DK,$('ftext').value)}catch{}};
+$('ff').onsubmit=async e=>{e.preventDefault();const t=$('ftext').value.trim();if(!t){$('fmsg').textContent='Type something first.';return}
+ const b=new URLSearchParams();b.set(FORM.name,$('fname').value.trim()||'No name');b.set(FORM.about,$('fabout').value);b.set(FORM.text,t);
+ $('fsend').disabled=true;$('fmsg').textContent='Sending…';
+ try{await fetch(FORM.url,{method:'POST',mode:'no-cors',body:b});$('ftext').value='';try{localStorage.removeItem(DK)}catch{}$('fmsg').textContent='Sent, thank you. Send as many as you like.'}
+ catch{$('fmsg').textContent='That didn’t send. Your text is still here, so try again.'}
+ $('fsend').disabled=false};
+}
+</script></body></html>
