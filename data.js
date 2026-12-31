@@ -42,7 +42,7 @@ GAME.foes = {
   C: [['Ash Crab', 'Pinches gear: −1 to hit until the fight ends.'], ['Dock Rat Swarm', 'Area abilities do double damage to it.'], ['Cinder Gull', 'Weapon attacks against it have disadvantage in round one.'], ['Reef Snake', 'Poison: 1D4 at the start of your next turn.'], ['Tusked Boar', 'Double damage on its first attack.'], ['Jungle Stalker', 'Hidden in round one. It can’t be targeted until it attacks.'], ['Silverback', 'Attacks twice when below half HP.'], ['Lava Lizard', 'Hitting it with a weapon burns you for 1D4.'], ['Reef Crocodile', 'A critical hit also makes you lose a turn.'], ['The Kraken’s Young', 'Hits two heroes every turn.']],
 };
 GAME.classes = {
-  Tank:         { sub: 'Bulwark', hd: 12, ac: 17, w: 'D6', stat: 'STR', a: [['Hold the Line', 'For 2 rounds every enemy must attack you, and you take half damage.', 'Lasts 3 rounds.'], ['Anchor Slam', '3D10 + level to one enemy. It loses its next turn, or one attack if it is a boss.', '5D10 + level.'], ['Unsinkable', 'For 3 rounds you can’t drop below 1 HP.']] },
+  Tank:         { sub: 'Bulwark', hd: 12, ac: 17, w: 'D6', stat: 'STR', a: [['From the Heart', 'Taunt one enemy, then flip 2 cards. If either is a Heart, taunt every enemy. For 2 rounds, taunted enemies skip the D4 and attack you, for half damage.', 'Lasts 3 rounds.'], ['Anchor Slam', '3D10 + level to one enemy. It loses its next turn, or one attack if it is a boss.', '5D10 + level.'], ['Unsinkable', 'For 3 rounds you can’t drop below 1 HP.']] },
   Fighter:      { sub: 'Swashbuckler', hd: 10, ac: 16, w: 'D10', stat: 'STR', a: [['Flurry', 'Attack three times this turn.', 'Attack four times.'], ['Second Wind', 'Heal 2D10 + level, then attack as normal.', 'Heal 4D10 + level.'], ['Clear the Deck', 'Attack every enemy twice.']] },
   Rogue:        { sub: 'Cutpurse', hd: 10, ac: 15, w: 'D6', stat: 'DEX', a: [['Backstab', 'One attack with +3D6 + level damage.', '+6D6 + level.'], ['Vanish', 'Strike for double your weapon dice. Enemies can’t target you for 2 rounds.', 'Hidden for 3 rounds.'], ['Cut the Strings', 'Drop any enemy at half HP or less that isn’t a boss.']] },
   Healer:       { sub: 'Sawbones', hd: 10, ac: 14, w: 'D6', stat: 'WIS', a: [['Patch Up', 'Heal one ally 2D10 + Wisdom + level. Works on a fallen ally.', 'Heal 4D10.'], ['Round of Grog', 'Heal every ally 2D6 + level.', 'Heal 4D6 + level.'], ['Not Today', 'Every fallen ally stands up with half HP.']] },
@@ -158,11 +158,11 @@ GAME.events = [
   ['C', 'The island itself', 'Weather, beasts or bad ground. Everyone rolls Dexterity, 10 or more, or loses 1D6 HP per scenario number.'],
 ];
 GAME.questions = [
+  ['Should every class use the deck like the tank does?', 'From the Heart is the first ability that flips cards. The other seven classes could each get one of their own.'],
   ['Is the Sword of Blackjack strong enough?', 'Two cards make 21 only about 1 time in 20. It could let you hit for more cards, with half damage if you go over.'],
   ['Is the Sword of Cribbage too strong?', 'It doubles damage or better on 45% of hits, and does about 1.6 times normal damage on average. That makes it the best weapon in the game, so it drops from the fourth boss.'],
   ['Does combat feel right to a D&D player?', 'It keeps the 5E attack roll and armor, but enemies share one turn, targets are picked by a D4, and bosses always hit.'],
   ['What do Jokers do?', 'Nothing yet. A travelling merchant, or a sudden change in the story, would both fit.'],
-  ['Should every card have its own enemy?', '10, J, Q and K share one enemy per suit, which makes 40 monsters. Giving each its own art would make 52.'],
   ['Is losing harsh enough?', 'Each hero loses one piece of gear. A hero with none costs the crew 10 XP.'],
   ['Which class should each hero start as?', 'Tank, Fighter, Rogue and Healer. Any hero can be any class, and two heroes can share one.'],
   ['Is a dragon the right ending?', 'The Grey Widow is the final fight for now, with Captain Marrow’s bad bet as the mystery behind her.'],

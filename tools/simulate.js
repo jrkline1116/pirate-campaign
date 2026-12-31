@@ -26,7 +26,7 @@ function fight(H, F, big) {
     const lost = H.some(x => x.hp <= 0), low = up(H).some(x => x.hp < x.max * .45), worth = big || alive.length >= 3 || alive.some(f => f.hp > 18 * G.tide.hp[Math.floor((L - 1) / 3)] || 0);
     const basic = () => swing(h, target(), w, h.w);
     switch (h.cls) {
-      case 'Tank': if (h.a1 && worth) { h.a1 = 0; h.hold = II ? 3 : 2; return basic(); } if (h.a2 && worth) { h.a2 = 0; hurt(t, roll(`${III ? 5 : 3}d10`) + L); t.skip = 1; return; } if (h.ult && h.hp < h.max / 3) { h.ult = 0; h.unsink = 3; } return basic();
+      case 'Tank': if (h.a1 && worth) { h.a1 = 0; h.hold = II ? 3 : 2; const all = Math.random() < .441; F.forEach(f => f.taunt = 0); (all ? alive : [alive.reduce((a, b) => b.hp > a.hp ? b : a)]).forEach(f => f.taunt = h); return basic(); } if (h.a2 && worth) { h.a2 = 0; hurt(t, roll(`${III ? 5 : 3}d10`) + L); t.skip = 1; return; } if (h.ult && h.hp < h.max / 3) { h.ult = 0; h.unsink = 3; } return basic();
       case 'Healer': if (h.ult && H.filter(x => x.hp <= 0).length > 1) { h.ult = 0; H.forEach(x => x.hp = Math.max(x.hp, x.max / 2)); return; } if (h.a1 && (lost || low)) { h.a1 = 0; const x = [...H].sort((a, b) => a.hp / a.max - b.hp / b.max)[0]; x.hp = Math.min(x.max, Math.max(0, x.hp) + roll(`${II ? 4 : 2}d10`) + h.mod + L); return; } if (h.a2 && (lost || low)) { h.a2 = 0; H.forEach(x => x.hp = Math.min(x.max, Math.max(0, x.hp) + roll(`${III ? 4 : 2}d6`) + L)); return; } return basic();
       case 'Sharpshooter': if (h.a1 && worth) { h.a1 = 0; return hurt(alive.at(-1), roll(`${II ? 4 : 2}d10`) + h.mod + L); } if (h.a2 && worth) { h.a2 = 0; alive.slice(0, III ? 9 : 3).forEach(f => swing(h, f, w, 10)); return; } if (h.ult && big) { h.ult = 0; return hurt(alive.at(-1), roll('8d10') + L); } return basic();
       case 'Summoner': if (h.a1 && worth) { h.a1 = 0; for (let i = 0; i < (II ? 2 : 1); i++) pets.push({ hp: 6 + 4 * L, pet: 1, ac: 13, hit: h.hit, mod: h.mod, max: 1 }); return; } if (h.a2 && worth) { h.a2 = 0; alive.slice(0, III ? 4 : 2).forEach(f => { hurt(f, roll('2d10') + L); if (!f.boss) f.skip = 1; }); return; } if (h.ult && big) { h.ult = 0; for (let i = 0; i < 4; i++) pets.push({ hp: 6 + 4 * L, pet: 1, ac: 13, hit: h.hit, mod: h.mod, max: 1 }); return; } return basic();
@@ -37,14 +37,15 @@ function fight(H, F, big) {
     }
   };
   // D4 picks the target; a fallen or hidden hero passes it to the next one along.
-  const aim = () => { const tank = up(H).find(h => h.hold); if (tank) return tank; const p = up(pets); if (p.length && R(4 + p.length) > 4) return p[0]; let i = R(4) - 1; for (let k = 0; k < 4; k++, i = (i + 1) % 4) if (H[i].hp > 0 && !H[i].vanish) return H[i]; return p[0] || up(H)[0]; };
-  const wound = (t, d) => { if (t.hold) d = Math.floor(d / 2); t.hp -= d; if (t.unsink && t.hp < 1) t.hp = 1; };
+  const mad = (f, h) => f.taunt === h && h.hold;
+  const aim = f => { const tank = up(H).find(h => mad(f, h)); if (tank) return tank; const p = up(pets); if (p.length && R(4 + p.length) > 4) return p[0]; let i = R(4) - 1; for (let k = 0; k < 4; k++, i = (i + 1) % 4) if (H[i].hp > 0 && !H[i].vanish) return H[i]; return p[0] || up(H)[0]; };
+  const wound = (t, d, f) => { if (mad(f, t)) d = Math.floor(d / 2); t.hp -= d; if (t.unsink && t.hp < 1) t.hp = 1; };
   const hits = f => {
-    if (f.boss) { for (let i = f.skip ? 1 : 0; i < f.cards; i++) { const v = R(13); if (v == 1) up(H).forEach(h => wound(h, 5 + Math.floor(f.plus / 2))); else { const t = aim(); if (t) wound(t, Math.min(v, 10) + f.plus); } } f.skip = 0; return; }
+    if (f.boss) { for (let i = f.skip ? 1 : 0; i < f.cards; i++) { const v = R(13); if (v == 1) up(H).forEach(h => wound(h, 5 + Math.floor(f.plus / 2), f)); else { const t = aim(f); if (t) wound(t, Math.min(v, 10) + f.plus, f); } } f.skip = 0; return; }
     if (f.skip) { f.skip--; return; }
-    const t = aim(); if (!t) return;
+    const t = aim(f); if (!t) return;
     const r = R(20), crit = r >= (f.s == 'C' ? 19 : 20), h = f.hit + (f.s == 'H' ? Math.min(2, up(F).filter(x => x.s == 'H' && x != f).length) : 0);
-    if (crit || (r > 1 && r + h >= t.ac)) wound(t, roll(f.dmg, crit ? 2 : 1) + (f.plus || 0));
+    if (crit || (r > 1 && r + h >= t.ac)) wound(t, roll(f.dmg, crit ? 2 : 1) + (f.plus || 0), f);
   };
   while (up(F).length && up(H).length && rounds < 60) {
     rounds++; const order = [...H.map(h => ({ h, i: R(20) })), { f: 1, i: R(20) }].sort((a, b) => b.i - a.i);
