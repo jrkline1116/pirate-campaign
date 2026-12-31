@@ -79,6 +79,7 @@ main{container:main/inline-size}
 @media(max-width:900px){body{display:block}#feedback{position:static;height:auto}#feedback textarea{height:42vh}#jump{display:flex;position:fixed;right:14px;bottom:14px;z-index:6;background:var(--red);box-shadow:0 4px 14px #0008}main{padding-bottom:0}}
 @media(prefers-reduced-motion:no-preference){.hand .pc{animation:deal .3s backwards}@keyframes deal{from{transform:translateY(-30px) rotate(-5deg);opacity:0}}}
 @media print{body,.band{background:#fff!important;padding:0;color:#000}#feedback,#jump,main>*:not(#crew){display:none!important}body{display:block}#crew .in>*:not(.sheets){display:none}.sheets{gap:8mm}.sheet{border:1px solid #000;break-inside:avoid;padding:4mm;font-size:12px;gap:2mm}.sheet button{display:none}.big{background:#fff;color:#000;border:1px solid #000}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,46%),1fr));gap:18px}.cards img{display:block;width:100%;height:auto;border-radius:5%/3.6%;box-shadow:0 6px 0 #0004}
 </style></head><body>
 <main>
 <header class="hero">
@@ -99,7 +100,7 @@ main{container:main/inline-size}
 <div class="row nums" id="draw"><span>Draw</span></div>
 <div class="hand" id="hand" aria-live="polite"></div><p class="tot" id="tot"></p>
 </div></header>
-<nav aria-label="Sections"><a href="#story">Story</a><a href="#scenarios">Scenarios</a><a href="#bestiary">Bestiary</a><a href="#crew">Character sheets</a><a href="#classes">Classes</a><a href="#rules">Rules</a><a href="#gear">Gear</a><a href="#open">Still open</a></nav>
+<nav aria-label="Sections"><a href="#story">Story</a><a href="#scenarios">Scenarios</a><a href="#bestiary">Bestiary</a><a href="#cards">Sample cards</a><a href="#crew">Character sheets</a><a href="#classes">Classes</a><a href="#rules">Rules</a><a href="#gear">Gear</a><a href="#open">Still open</a></nav>
 
 <section class="band" id="story"><div class="in">
 <h2>A town’s debts, dealt out as cards</h2>
@@ -138,6 +139,9 @@ main{container:main/inline-size}
 <div class="grid" id="foes"></div>
 <h3>Bosses</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Scenario</th><th>Boss</th><th>HP</th><th>Armor</th><th>Each turn</th><th>On an Ace</th><th>Minions</th></tr></thead><tbody id="boss"></tbody></table></div>
+<h3 id="cards">Sample cards</h3>
+<p class="lead">A first look at the custom deck. Each card carries its enemy’s trick and its stats for every scenario. Tap one to see it bigger, then tell us what you’d change in the feedback box.</p>
+<div class="cards"><a href="cards/HA.webp"><img src="cards/HA.webp" width="750" height="1050" loading="lazy" alt="Ace of Hearts, The Red Admiral: a pirate admiral in a crimson greatcoat before a burning harbor"></a><a href="cards/H9.webp"><img src="cards/H9.webp" width="750" height="1050" loading="lazy" alt="9 of Hearts, Knife Thrower: a grinning pirate in a red headscarf holding throwing knives"></a><a href="cards/SA.webp"><img src="cards/SA.webp" width="750" height="1050" loading="lazy" alt="Ace of Spades, The Pale Captain: a ghostly drowned captain with a glowing lantern"></a><a href="cards/SQ.webp"><img src="cards/SQ.webp" width="750" height="1050" loading="lazy" alt="Queen of Spades, Bilge Corpse: a drowned sailor standing in a flooded hold"></a><a href="cards/D5.webp"><img src="cards/D5.webp" width="750" height="1050" loading="lazy" alt="5 of Diamonds, Bounty Hunter: a hunter in a navy coat with a flintlock pistol"></a><a href="cards/CA.webp"><img src="cards/CA.webp" width="750" height="1050" loading="lazy" alt="Ace of Clubs, The Kraken’s Young: a one-eyed kraken crushing a small ship"></a><a href="cards/back.webp"><img src="cards/back.webp" width="750" height="1050" loading="lazy" alt="Card back: a compass and two anchors in gold on purple"></a></div>
 </div></section>
 
 <section class="band deep" id="crew"><div class="in">
