@@ -83,17 +83,17 @@ GAME.supplies = [
   ['Powder keg', 15, 'Dropped by 2s', 'Deal 3D6 to every enemy.'],
 ];
 GAME.heroes = [
-  { name: 'Bob', cls: 'Tank', role: 'Opens the door', bio: 'A dockhand who has never walked past a closed door or a person in trouble. Carries the chest.' },
+  { name: 'Billy', cls: 'Tank', role: 'Opens the door', bio: 'A dockhand who has never walked past a closed door or a person in trouble. Carries the chest.' },
   { name: 'John', cls: 'Fighter', role: 'Goes in first', bio: 'Left the Crown Company after one bad order. Still wakes at dawn, still stands closest to the danger.' },
   { name: 'Nick', cls: 'Rogue', role: 'Reads the map', bio: 'A card cheat and a very good liar. The only one of the four who remembers sitting at Captain Marrow’s table.' },
-  { name: 'Tyler', cls: 'Healer', role: 'Orders the beer', bio: 'Grew up in Port Lantern and left two winters ago, owing half of it money. Tyler’s mother mends nets there, or did.' },
+  { name: 'Cory', cls: 'Healer', role: 'Orders the beer', bio: 'Grew up in Port Lantern and left two winters ago, owing half of it money. Cory’s mother mends nets there, or did.' },
 ];
 // Each beat: [kind, title, what happens, cards you may draw]. Kinds: check, fight, choice, event, boss
 GAME.scenarios = [
   { name: 'Ash over Port Lantern', place: 'The port town', hook: 'Four strangers, four keys, one chest, and twenty years nobody can account for.',
-    beats: [['check', 'Find the tavern', 'It is dusk, ash is falling and every shutter is closed. The house where Tyler’s mother lives has been empty for years. Bob knocks next door for directions. A bad roll sends you the long way round.'],
+    beats: [['check', 'Find the tavern', 'It is dusk, ash is falling and every shutter is closed. The house where Cory’s mother lives has been empty for years. Billy knocks next door for directions. A bad roll sends you the long way round.'],
       ['fight', 'The mugger in the alley', 'Someone followed the sound of the chest. It clicks open, and the deck deals for the first time. Every enemy says a person’s name as it falls, except the Kings.', [1, 2, 3, 4]],
-      ['check', 'The Second Anchor', 'John goes in first. Nick mentions playing cards with Captain Marrow last month. The barkeep says she has been dead for twenty years. Tyler orders the beer, then turns around straight into the wrong person.'],
+      ['check', 'The Second Anchor', 'John goes in first. Nick mentions playing cards with Captain Marrow last month. The barkeep says she has been dead for twenty years. Cory orders the beer, then turns around straight into the wrong person.'],
       ['fight', 'Bar fight', 'Tables, bottles, and whatever the deck adds to them. On a 19 or 20 the sailor laughs, drinks with you, and tells you what is buried under the pier.', [2, 3, 5, 7]],
       ['choice', 'The Watch arrives', 'Run across the rooftops and act first in the next fight, or give up quietly and break out with a stolen purse.'],
       ['fight', 'Rooftops or cells', 'The Watch is not letting four keys leave town.', [2, 4, 6, 8]],
@@ -118,14 +118,14 @@ GAME.scenarios = [
       ['choice', 'Odalys is missing', 'Follow the lantern on the water, or the footprints in the sand.'],
       ['fight', 'The abandoned camp', 'Someone left in a hurry, and left the fire burning.', [2, 3, 5, 7]],
       ['fight', 'Below decks', 'Into the flooded hold of the Patience, Marrow’s old ship.', [2, 4, 6, 8]],
-      ['check', 'The captain’s log', 'Nick reads the water-stained pages. Fifty-two lines, each beside a card. The Queen of Hearts is Tyler’s mother. Four lines, one in each suit, are scratched out.'],
+      ['check', 'The captain’s log', 'Nick reads the water-stained pages. Fifty-two lines, each beside a card. The Queen of Hearts is Cory’s mother. Four lines, one in each suit, are scratched out.'],
       ['fight', 'The hold floods', 'Get out with the log.', [2, 4, 6, 8]],
       ['boss', 'The Drowned Bosun', 'He is still guarding a captain who never came back. He bows to the four of you before he attacks.']],
     end: 'The names in the log are the people of Port Lantern. The deck is a list of debts, and four of the names are missing.' },
   { name: 'The Toll Fort', place: 'Crown Company fort', hook: 'Someone is getting rich from the ash.',
     beats: [['choice', 'Get inside', 'Walk in wearing Company coats, or climb the sea wall at night.'],
       ['fight', 'Coats or wall', 'The plan goes wrong a little earlier or a little later.', [2, 4, 6, 8]],
-      ['check', 'The prisoners', 'Bob opens the cells. A natural 20 starts a riot that wins the next fight for you.'],
+      ['check', 'The prisoners', 'Billy opens the cells. A natural 20 starts a riot that wins the next fight for you.'],
       ['fight', 'The yard', 'Alarm bells and everything behind them.', [3, 5, 7, 10]],
       ['event', 'The powder store', 'Draw one event card. Red means something catches fire.'],
       ['fight', 'Among the barrels', 'Fight carefully. Everything here burns.', [2, 3, 5, 7]],
@@ -153,8 +153,8 @@ GAME.scenarios = [
       ['fight', 'The hoard wakes', 'The gold stands up.', [2, 4, 6, 8]],
       ['choice', 'The bet', 'Stake your best gear for a weaker dragon, or keep it and fight her whole.'],
       ['fight', 'The unpaid', 'The last names in the deck stand between you and her.', [3, 5, 7, 10]],
-      ['boss', 'The Grey Widow', 'Bob says hello. Tyler cuts the deck. Nick palms a card. John steps forward.']],
-    end: 'The ash stops, and fifty-two people walk down the volcano into clean air. Tyler’s mother has not aged a day. Neither has Tyler. On the tide line there is a second chest, with a different back on its cards.' },
+      ['boss', 'The Grey Widow', 'Billy says hello. Cory cuts the deck. Nick palms a card. John steps forward.']],
+    end: 'The ash stops, and fifty-two people walk down the volcano into clean air. Cory’s mother has not aged a day. Neither has Cory. On the tide line there is a second chest, with a different back on its cards.' },
 ];
 // Drawn when the storybook says "draw an event card". Suit decides the kind, value decides how strong.
 GAME.events = [
